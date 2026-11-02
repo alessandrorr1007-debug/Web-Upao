@@ -28,7 +28,7 @@ Esta carpeta contiene el archivo APK que los usuarios descargarán desde la land
 
 ========================================================================
 
-APK ACTUAL: 1.7.9 (Build 25), 30 079 128 bytes.
+APK ACTUAL: 1.7.9 (Build 25), 28 932 159 bytes.
 Origen: UPAO S\app\build\outputs\apk\debug\app-debug.apk
 Variante: debug firmada con el mismo certificado que el APK anterior.
-Compilado: 26 de octubre de 2026, 11:46 hrs (America/Lima).
+Compilado: 1 de noviembre de 2026, 20:56 hrs (America/Lima).

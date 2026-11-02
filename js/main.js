@@ -378,50 +378,9 @@ function initLiveCounters() {
    5. FECHA Y HORA DE ÚLTIMA ACTUALIZACIÓN DEL APK
    ========================================================================== */
 function initApkUpdateMeta() {
-  const timestampEls = document.querySelectorAll('.apk-update-timestamp-text');
-  if (timestampEls.length === 0) return;
-
-  const defaultFormatted = '26 de octubre de 2026, 11:46 hrs';
-
-  async function checkApkTimestamp() {
-    try {
-      const response = await fetch('downloads/app.apk', {
-        method: 'HEAD',
-        cache: 'no-cache'
-      });
-
-      if (!response.ok) return;
-
-      const lastModified = response.headers.get('Last-Modified');
-      if (!lastModified) return;
-
-      const date = new Date(lastModified);
-      if (isNaN(date.getTime())) return;
-
-      const formatted = new Intl.DateTimeFormat('es-PE', {
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric',
-        timeZone: 'America/Lima',
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: false
-      }).format(date);
-
-      const finalString = `${formatted} hrs`;
-      timestampEls.forEach(el => {
-        el.textContent = finalString;
-      });
-    } catch (e) {
-      // Si falla (por ejemplo en protocolo file:// o CORS local), se mantiene el valor por defecto
-      timestampEls.forEach(el => {
-        if (!el.textContent.trim()) {
-          el.textContent = defaultFormatted;
-        }
-      });
-    }
-  }
-
-  checkApkTimestamp();
+  // Fecha del APK original en America/Lima; Last-Modified puede ser la fecha del despliegue.
+  const compiledAt = '1 de noviembre de 2026, 20:56 hrs';
+  document.querySelectorAll('.apk-update-timestamp-text').forEach(el => {
+    el.textContent = compiledAt;
+  });
 }
-
