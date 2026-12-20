@@ -22,7 +22,7 @@ const screens=[...document.querySelectorAll('[data-screen]')];
 function show(button){
  screens.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
  const title=button.querySelector('b').textContent;
- $('#preview').src='assets/screenshots/screen-'+button.dataset.screen+'.svg';
+ $('#preview').src='assets/screenshots/screen-'+button.dataset.screen+'.png';
  $('#preview').alt='Ejemplo de '+title;
  $('figcaption').textContent=title+' · '+button.querySelector('span').textContent;
  const list=$('#features');
